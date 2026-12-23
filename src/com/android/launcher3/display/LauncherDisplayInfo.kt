@@ -29,6 +29,7 @@ import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.InvariantDeviceProfile.DeviceType
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
+import com.android.launcher3.openbook.OpenBookMode
 import com.android.launcher3.logging.FileLog
 import com.android.launcher3.util.FlagDebugUtils.appendFlag
 import com.android.launcher3.util.NavigationMode
@@ -49,7 +50,7 @@ constructor(
     wmProxy: WindowManagerProxy,
     isDesktopFormFactor: Boolean =
         Flags.enableScalabilityForDesktopExperience() &&
-            context.resources.getBoolean(R.bool.desktop_form_factor),
+            OpenBookMode.isEnabled(context),
     perDisplayBoundsCache: Map<CachedDisplayInfo, List<WindowBounds>> = ArrayMap(),
     defaultDensityDpi: Int = DisplayMetrics.DENSITY_DEVICE_STABLE,
     displayInfo: CachedDisplayInfo = wmProxy.getDisplayInfo(context),

@@ -30,6 +30,7 @@ import static com.android.quickstep.util.SystemActionConstants.SYSTEM_ACTION_ID_
 import android.app.PendingIntent;
 import android.app.RemoteAction;
 import android.content.Context;
+import com.android.launcher3.openbook.OpenBookMode;
 import android.content.IIntentReceiver;
 import android.content.IIntentSender;
 import android.content.Intent;
@@ -144,7 +145,7 @@ public class ContextualSearchStateManager  {
     /** Whether ContextualSearchService invocation path is available. */
     @VisibleForTesting
     protected final boolean isContextualSearchIntentAvailable() {
-        if (mContext.getResources().getBoolean(R.bool.desktop_form_factor)
+        if (OpenBookMode.isEnabled(mContext)
                 && !enableContextualSearchDesktopEntrypoints()) {
             return false;
         }

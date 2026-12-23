@@ -35,6 +35,7 @@ import com.android.launcher3.appprediction.PredictionRowView;
 import com.android.launcher3.dragndrop.DragOptions.PreDragCondition;
 import com.android.launcher3.model.data.AppInfo;
 import com.android.launcher3.model.data.ItemInfo;
+import com.android.launcher3.openbook.OpenBookMode;
 import com.android.launcher3.taskbar.TaskbarControllers;
 import com.android.launcher3.taskbar.TaskbarUiState;
 import com.android.launcher3.taskbar.overlay.TaskbarOverlayContext;
@@ -257,7 +258,8 @@ public final class TaskbarAllAppsController {
     }
 
     private void cleanUpOverlay() {
-        if (Flags.allAppsSurface() && mControllers != null) {
+        if (mControllers != null
+                && OpenBookMode.isAllAppsSurface(mControllers.taskbarActivityContext)) {
             mControllers.uiController.onTaskbarAllAppsClosed();
         }
         // Floating search bar is added to the drag layer in ActivityAllAppsContainerView onAttach;

@@ -22,6 +22,8 @@ import android.util.Log
 import androidx.annotation.VisibleForTesting
 import com.android.launcher3.Flags
 import com.android.launcher3.LauncherState
+import com.android.launcher3.openbook.OpenBookMode
+import com.android.launcher3.openbook.OverviewDesks
 import com.android.launcher3.uioverrides.QuickstepLauncher
 import com.android.launcher3.util.ListenableRef
 
@@ -32,7 +34,7 @@ class LauncherDepthController(
 ) : DepthController<LauncherState, QuickstepLauncher>(launcher, blurState) {
 
     override fun shouldBlur(): Boolean {
-        return super.shouldBlur() && !Flags.allAppsSurface()
+        return super.shouldBlur() && !OpenBookMode.isAllAppsSurface(launcher)
     }
 
     override fun onDepthAndBlurApplied() {
@@ -43,7 +45,7 @@ class LauncherDepthController(
     /** Returns `true` if the workspace should be blurred. This return value is only for tests. */
     @VisibleForTesting
     fun blurWorkspaceDepthTargets(): Boolean {
-        if (Flags.allAppsSurface()) {
+        if (OpenBookMode.isAllAppsSurface(launcher)) {
             // AllApps is in a separate layer, so we use background blur and don't blur views.
             return false
         }

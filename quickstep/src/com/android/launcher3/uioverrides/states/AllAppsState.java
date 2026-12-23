@@ -27,6 +27,8 @@ import com.android.launcher3.Launcher;
 import com.android.launcher3.LauncherState;
 import com.android.launcher3.LauncherUiState;
 import com.android.launcher3.R;
+import com.android.launcher3.openbook.AllAppsPanel;
+import com.android.launcher3.openbook.OpenBookMode;
 import com.android.launcher3.util.Themes;
 import com.android.launcher3.views.ActivityContext;
 import com.android.launcher3.views.ScrimColors;
@@ -50,7 +52,12 @@ public class AllAppsState extends LauncherState {
 
     @Override
     public int getTransitionDuration(ActivityContext context, boolean isToState) {
-        if (Flags.allAppsSurface() && !isToState) {
+        // OpenBook (openbook/AllAppsPanel): on a desk, as long as the All Apps panel's own motion.
+        Integer openBook = AllAppsPanel.stateTransitionMs(context.asContext(), isToState);
+        if (openBook != null) {
+            return openBook;
+        }
+        if (OpenBookMode.isAllAppsSurface(context.asContext()) && !isToState) {
             // TODO(b/414847564): Temporary workaround for no state transition during the swipe.
             return 100;
         }
@@ -137,7 +144,7 @@ public class AllAppsState extends LauncherState {
 
     @Override
     public int getVisibleElements(LauncherUiState launcherUiState) {
-        return Flags.allAppsSurface() ? HOTSEAT_ICONS
+        return OpenBookMode.isAllAppsSurfaceNoContext() ? HOTSEAT_ICONS
                 : ALL_APPS_CONTENT | FLOATING_SEARCH_BAR | HOTSEAT_ICONS;
     }
 
@@ -166,7 +173,7 @@ public class AllAppsState extends LauncherState {
 
     @Override
     public ScrimColors getWorkspaceScrimColor(Launcher launcher) {
-        if (Flags.allAppsSurface()) {
+        if (OpenBookMode.isAllAppsSurface(launcher)) {
             // No scrim.
             return super.getWorkspaceScrimColor(launcher);
         }

@@ -50,6 +50,7 @@ import com.android.launcher3.logging.InstanceId;
 import com.android.launcher3.logging.InstanceIdSequence;
 import com.android.launcher3.model.data.ItemInfo;
 import com.android.launcher3.taskbar.bubbles.BubbleBarController;
+import com.android.launcher3.openbook.OpenBookMode;
 import com.android.launcher3.taskbar.bubbles.BubbleControllers;
 import com.android.launcher3.util.ImmediateAnimator;
 import com.android.launcher3.util.MultiPropertyFactory;
@@ -555,7 +556,9 @@ public class LauncherTaskbarUIController extends TaskbarUIController {
                                 mTaskbarInAppDisplayProgress.value));
             }
         }
-        if (Flags.allAppsSurface() && progressIndex == ALL_APPS_PAGE_PROGRESS_INDEX) {
+        if (mControllers != null
+                && OpenBookMode.isAllAppsSurface(mControllers.taskbarActivityContext)
+                && progressIndex == ALL_APPS_PAGE_PROGRESS_INDEX) {
             mControllers.taskbarAllAppsController.setSlideInProgress(progress);
         }
     }
@@ -652,7 +655,10 @@ public class LauncherTaskbarUIController extends TaskbarUIController {
 
     @Override
     public boolean isStateTransitionToAllAppsInProgress() {
-        if (!Flags.allAppsSurface()) {
+        boolean isAllAppsSurface = mControllers != null
+                ? OpenBookMode.isAllAppsSurface(mControllers.taskbarActivityContext)
+                : OpenBookMode.isAllAppsSurfaceNoContext();
+        if (!isAllAppsSurface) {
             return false;
         }
         return mTaskbarLauncherStateController.isStateTransitionToAllAppsInProgress();

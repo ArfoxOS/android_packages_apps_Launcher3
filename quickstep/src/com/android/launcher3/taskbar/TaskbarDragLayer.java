@@ -37,6 +37,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.android.app.viewcapture.ViewCaptureFactory;
 import com.android.launcher3.AbstractFloatingView;
+import com.android.launcher3.openbook.OpenBookTaskbar;
 import com.android.launcher3.testing.TestLogging;
 import com.android.launcher3.testing.shared.TestProtocol;
 import com.android.launcher3.util.MultiPropertyFactory;
@@ -278,7 +279,14 @@ public class TaskbarDragLayer extends BaseDragLayer<TaskbarActivityContext> {
                 return true;
             }
         }
+        if (OpenBookTaskbar.onTaskbarKeyEvent(mContainer, event)) return true; // OpenBook
         return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        OpenBookTaskbar.onTaskbarWindowFocusChanged(mContainer, hasWindowFocus); // OpenBook
     }
 
     /**

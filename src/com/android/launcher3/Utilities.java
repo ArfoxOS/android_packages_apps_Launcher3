@@ -32,6 +32,7 @@ import android.app.ActivityOptions;
 import android.app.Person;
 import android.app.WallpaperManager;
 import android.content.Context;
+import com.android.launcher3.openbook.OpenBookMode;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
@@ -886,8 +887,7 @@ public final class Utilities {
      * enabled.
      */
     public static boolean shouldEnableMouseInteractionChanges(Context context) {
-        return enableMouseInteractionChanges() && context.getResources().getBoolean(
-                R.bool.desktop_form_factor);
+        return enableMouseInteractionChanges() && OpenBookMode.isEnabled(context);
     }
 
     /**
@@ -895,8 +895,7 @@ public final class Utilities {
      * enabled.
      */
     public static boolean shouldEnableCursorDrivenWorkflows(Context context) {
-        return enableCursorDrivenWorkflows() && context.getResources().getBoolean(
-                R.bool.desktop_form_factor);
+        return enableCursorDrivenWorkflows() && OpenBookMode.isEnabled(context);
     }
 
     /**

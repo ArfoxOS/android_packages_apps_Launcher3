@@ -43,6 +43,7 @@ import com.android.quickstep.inputconsumers.ScreenPinnedInputConsumer
 import com.android.quickstep.inputconsumers.SysUiOverlayInputConsumer
 import com.android.quickstep.inputconsumers.TaskbarUnstashInputConsumer
 import com.android.quickstep.inputconsumers.TrackpadStatusBarInputConsumer
+import com.android.launcher3.openbook.DeskSwipe
 import com.android.quickstep.util.ActiveGestureErrorDetector
 import com.android.quickstep.util.ActiveGestureLog
 import com.android.quickstep.util.ActiveGestureLog.CompoundString
@@ -427,6 +428,7 @@ object InputConsumerUtils {
                     )
             }
         }
+        base = DeskSwipe.replaceOrKeep(context, deviceState, gestureState, inputMonitorCompat, base, canStartSystemGesture) // OpenBook
         logInputConsumerSelectionReason(base, reasonString)
         return base
     }
@@ -593,9 +595,13 @@ object InputConsumerUtils {
                 reasonString.append("%srunning task == null", SUBSTRING_PREFIX),
             )
         } else if (
-            previousGestureAnimatedToLauncher ||
+            (previousGestureAnimatedToLauncher ||
                 launcherResumedThroughShellTransition ||
-                forceLauncherInputConsumer
+                forceLauncherInputConsumer) &&
+                // OPENBOOK: on the desktop a mouse never drives a launcher gesture: it falls through to the default
+                // consumer below, as it does over apps. Otherwise a mouse drag up off the taskbar on the home screen
+                // can be taken as swipe-up-to-home, which cancels the taskbar's own drag (drag to unpin, ANAL-359).
+                !ignoreNonTrackpadMouseEvent(context, gestureState, event)
         ) {
             createLauncherInputConsumer<S, T>(
                 userUnlocked,

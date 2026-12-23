@@ -59,6 +59,8 @@ import com.android.launcher3.QuickstepTransitionManager;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.anim.AnimatedFloat;
 import com.android.launcher3.anim.AnimatorListeners;
+import com.android.launcher3.openbook.OpenBookMode;
+import com.android.launcher3.openbook.TypeToSearch;
 import com.android.launcher3.statemanager.StateManager;
 import com.android.launcher3.taskbar.bubbles.stashing.BubbleStashController.BubbleLauncherState;
 import com.android.launcher3.util.MultiPropertyFactory.MultiProperty;
@@ -230,9 +232,10 @@ public class TaskbarLauncherStateController {
                 @Override
                 public void onStateTransitionStart(LauncherState toState) {
                     Preconditions.assertTaskbarUiThread();
-                    if (Flags.allAppsSurface() && toState == LauncherState.ALL_APPS) {
-                        mControllers.taskbarAllAppsController.show(
-                                /* animate = */ false, /* showKeyboard = */ false);
+                    if (OpenBookMode.isAllAppsSurface(mControllers.taskbarActivityContext)
+                            && toState == LauncherState.ALL_APPS) {
+                        mControllers.taskbarAllAppsController.show(/* animate = */ false,
+                                /* showKeyboard = */ TypeToSearch.takeOpenRequest()); // OpenBook
                     }
                     if (toState != mLauncherState) {
                         // Treat FLAG_LAUNCHER_IN_STATE_TRANSITION as a changed flag even if a
@@ -522,7 +525,8 @@ public class TaskbarLauncherStateController {
     }
 
     private boolean shouldReactToLauncherStateChange() {
-        return Flags.allAppsSurface() || !mControllers.taskbarActivityContext.isPhoneMode();
+        return OpenBookMode.isAllAppsSurface(mControllers.taskbarActivityContext)
+                || !mControllers.taskbarActivityContext.isPhoneMode();
     }
 
     public void applyState() {
@@ -671,7 +675,8 @@ public class TaskbarLauncherStateController {
 
         if (handleOpenFloatingViews && isInLauncher) {
             // If the allAppsSurface() flag is enabled, don't animate if state transition is active.
-            boolean animate = !Flags.allAppsSurface() || !isStateTransitionToAllAppsInProgress();
+            boolean animate = !OpenBookMode.isAllAppsSurface(mControllers.taskbarActivityContext)
+                    || !isStateTransitionToAllAppsInProgress();
             AbstractFloatingView.closeAllOpenViews(mControllers.taskbarActivityContext, animate);
         }
 
